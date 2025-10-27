@@ -1,0 +1,18 @@
+{
+    "sourceFile": "Sql-Backend/src/locationEvent/locationEventController.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759553801342,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759553801342,
+            "name": "Commit-0",
+            "content": "// src/locationEvent/locationEventController.js\n\n// GET all location events\nconst getAllLocationEvents = async (req, res) => {\n  try {\n    const { LocationEvent } = req.app.get('models');\n    const locationEvents = await LocationEvent.findAll();\n    res.json({\n      success: true,\n      count: locationEvents.length,\n      data: locationEvents\n    });\n  } catch (error) {\n    res.status(500).json({\n      success: false,\n      message: error.message\n    });\n  }\n};\n\n// GET location event by ID\nconst getLocationEventById = async (req, res) => {\n  try {\n    const { LocationEvent } = req.app.get('models');\n    const locationEvent = await LocationEvent.findByPk(req.params.id);\n    if (!locationEvent) {\n      return res.status(404).json({\n        success: false,\n        message: 'Location event not found'\n      });\n    }\n    res.json({\n      success: true,\n      data: locationEvent\n    });\n  } catch (error) {\n    res.status(500).json({\n      success: false,\n      message: error.message\n    });\n  }\n};\n\n// CREATE a new location event\nconst createLocationEvent = async (req, res) => {\n  try {\n    const { LocationEvent } = req.app.get('models');\n    const locationEvent = await LocationEvent.create(req.body);\n    res.status(201).json({\n      success: true,\n      data: locationEvent\n    });\n  } catch (error) {\n    res.status(400).json({\n      success: false,\n      message: error.message\n    });\n  }\n};\n\n// UPDATE a location event\nconst updateLocationEvent = async (req, res) => {\n  try {\n    const { LocationEvent } = req.app.get('models');\n    const locationEvent = await LocationEvent.findByPk(req.params.id);\n    if (!locationEvent) {\n      return res.status(404).json({\n        success: false,\n        message: 'Location event not found'\n      });\n    }\n    \n    await locationEvent.update(req.body);\n    res.json({\n      success: true,\n      data: locationEvent\n    });\n  } catch (error) {\n    res.status(400).json({\n      success: false,\n      message: error.message\n    });\n  }\n};\n\n// DELETE a location event\nconst deleteLocationEvent = async (req, res) => {\n  try {\n    const { LocationEvent } = req.app.get('models');\n    const locationEvent = await LocationEvent.findByPk(req.params.id);\n    if (!locationEvent) {\n      return res.status(404).json({\n        success: false,\n        message: 'Location event not found'\n      });\n    }\n    \n    await locationEvent.destroy();\n    res.json({\n      success: true,\n      message: 'Location event deleted successfully'\n    });\n  } catch (error) {\n    res.status(500).json({\n      success: false,\n      message: error.message\n    });\n  }\n};\n\nmodule.exports = {\n  getAllLocationEvents,\n  getLocationEventById,\n  createLocationEvent,\n  updateLocationEvent,\n  deleteLocationEvent\n};"
+        }
+    ]
+}

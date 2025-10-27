@@ -1,0 +1,26 @@
+{
+    "sourceFile": "Fontend/src/services/api.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1759724175973,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759724753676,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,6 +1,5 @@\n // services/api.js\n-import config from '../config/index.js';\n import BASE_URL from '../BaseUrl/baseUrl.js';\n \n // Centralized API service for handling authenticated requests\n const api = {\n"
+                },
+                {
+                    "date": 1759743514242,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,12 +1,13 @@\n // services/api.js\n import BASE_URL from '../BaseUrl/baseUrl.js';\n+import { useAuthStore } from '../store/authStore.js';\n \n // Centralized API service for handling authenticated requests\n const api = {\n   // Get authorization header\n   getAuthHeader() {\n-    const token = localStorage.getItem('token');\n+    const { token } = useAuthStore.getState();\n     return token ? { 'Authorization': `Bearer ${token}` } : {};\n   },\n \n   // Generic fetch wrapper with error handling\n"
+                }
+            ],
+            "date": 1759724175973,
+            "name": "Commit-0",
+            "content": "// services/api.js\nimport config from '../config/index.js';\nimport BASE_URL from '../BaseUrl/baseUrl.js';\n\n// Centralized API service for handling authenticated requests\nconst api = {\n  // Get authorization header\n  getAuthHeader() {\n    const token = localStorage.getItem('token');\n    return token ? { 'Authorization': `Bearer ${token}` } : {};\n  },\n\n  // Generic fetch wrapper with error handling\n  async fetchWrapper(url, options = {}) {\n    const defaultHeaders = {\n      'Content-Type': 'application/json',\n      ...this.getAuthHeader()\n    };\n\n    const config = {\n      headers: defaultHeaders,\n      ...options\n    };\n\n    try {\n      const response = await fetch(url, config);\n      \n      if (!response.ok) {\n        const errorData = await response.json().catch(() => ({}));\n        throw new Error(errorData.msg || `HTTP error! status: ${response.status}`);\n      }\n      \n      return await response.json();\n    } catch (error) {\n      console.error('API Error:', error);\n      throw error;\n    }\n  },\n\n  // Get all users\n  async getUsers() {\n    return this.fetchWrapper(`${BASE_URL}/api/users`);\n  },\n\n  // Get user locations\n  async getUserLocations(userId, params = {}) {\n    const searchParams = new URLSearchParams({\n      user_id: userId,\n      ...params\n    });\n    \n    return this.fetchWrapper(`${BASE_URL}/api/locations?${searchParams.toString()}`);\n  },\n\n  // Post route to snap to roads (if backend implements this)\n  async postSnapRoute(points) {\n    return this.fetchWrapper(`${BASE_URL}/api/snap-route`, {\n      method: 'POST',\n      body: JSON.stringify({ points })\n    });\n  }\n};\n\nexport default api;"
+        }
+    ]
+}

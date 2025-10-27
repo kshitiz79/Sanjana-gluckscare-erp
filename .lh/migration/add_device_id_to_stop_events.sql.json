@@ -1,0 +1,18 @@
+{
+    "sourceFile": "migration/add_device_id_to_stop_events.sql",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759561237328,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759561237328,
+            "name": "Commit-0",
+            "content": "-- Add device_id column to stop_events table\nALTER TABLE stop_events ADD COLUMN device_id VARCHAR NOT NULL;\n\n-- Make user_id optional in stop_events table\nALTER TABLE stop_events ALTER COLUMN user_id DROP NOT NULL;"
+        }
+    ]
+}

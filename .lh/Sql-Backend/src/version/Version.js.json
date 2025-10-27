@@ -1,0 +1,18 @@
+{
+    "sourceFile": "Sql-Backend/src/version/Version.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759478211576,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759478211576,
+            "name": "Commit-0",
+            "content": "const { DataTypes } = require('sequelize');\n\nconst Version = (sequelize) => {\n  return sequelize.define('Version', {\n    id: {\n      type: DataTypes.UUID,\n      defaultValue: DataTypes.UUIDV4,\n      primaryKey: true\n    },\n    current_version: {\n      type: DataTypes.STRING(20),\n      allowNull: false,\n      validate: {\n        is: /^\\d+\\.\\d+\\.\\d+$/\n      }\n    },\n    play_store_version: {\n      type: DataTypes.STRING(20),\n      allowNull: false,\n      validate: {\n        is: /^\\d+\\.\\d+\\.\\d+$/\n      }\n    },\n    user_id: {\n      type: DataTypes.UUID,\n      allowNull: false,\n      references: {\n        model: 'users',\n        key: 'id'\n      }\n    },\n    device_info: {\n      type: DataTypes.JSONB\n    },\n    build_number: {\n      type: DataTypes.STRING(50)\n    },\n    update_required: {\n      type: DataTypes.BOOLEAN,\n      defaultValue: false\n    },\n    update_type: {\n      type: DataTypes.ENUM('none', 'optional', 'recommended', 'critical'),\n      defaultValue: 'none'\n    },\n    version_check_date: {\n      type: DataTypes.DATE,\n      defaultValue: DataTypes.NOW\n    },\n    last_check_date: {\n      type: DataTypes.DATE,\n      defaultValue: DataTypes.NOW\n    },\n    check_count: {\n      type: DataTypes.INTEGER,\n      defaultValue: 1\n    },\n    last_update_prompt_date: {\n      type: DataTypes.DATE\n    },\n    update_skipped: {\n      type: DataTypes.BOOLEAN,\n      defaultValue: false\n    },\n    release_notes: {\n      type: DataTypes.TEXT\n    },\n    minimum_required_version: {\n      type: DataTypes.STRING(20),\n      validate: {\n        is: /^\\d+\\.\\d+\\.\\d+$/\n      }\n    },\n    force_update: {\n      type: DataTypes.BOOLEAN,\n      defaultValue: false\n    },\n    created_by: {\n      type: DataTypes.UUID,\n      references: {\n        model: 'users',\n        key: 'id'\n      }\n    },\n    updated_by: {\n      type: DataTypes.UUID,\n      references: {\n        model: 'users',\n        key: 'id'\n      }\n    }\n  }, {\n    tableName: 'versions',\n    timestamps: true,\n    underscored: true,\n    createdAt: 'created_at',\n    updatedAt: 'updated_at'\n  });\n};\n\nmodule.exports = Version;"
+        }
+    ]
+}

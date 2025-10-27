@@ -1,0 +1,22 @@
+{
+    "sourceFile": "Fontend/src/config/maps.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1759241525961,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759241662148,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -4,8 +4,9 @@\n // Google Maps API Key\n // Support both Vite (import.meta.env) and Create React App (process.env)\n export const GOOGLE_MAPS_API_KEY = \n   import.meta?.env?.VITE_GOOGLE_MAPS_API_KEY ||\n+  // eslint-disable-next-line no-undef\n   (typeof process !== 'undefined' && process.env?.REACT_APP_GOOGLE_MAPS_API_KEY) ||\n   'AIzaSyCfi2HpBE2TdgX7s8kcGbUFWymctCD8tj4';\n \n // Google Maps Libraries\n@@ -37,5 +38,8 @@\n // Default Center (New Delhi, India)\n export const DEFAULT_CENTER = {\n   lat: 28.6139,\n   lng: 77.2090\n-};\n\\ No newline at end of file\n+};\n+\n+// Google Maps API URL with proper loading parameters\n+export const GOOGLE_MAPS_API_URL = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&loading=async&libraries=${GOOGLE_MAPS_LIBRARIES.join(',')}`;\n\\ No newline at end of file\n"
+                }
+            ],
+            "date": 1759241525961,
+            "name": "Commit-0",
+            "content": "// src/config/maps.js\n// Google Maps Configuration\n\n// Google Maps API Key\n// Support both Vite (import.meta.env) and Create React App (process.env)\nexport const GOOGLE_MAPS_API_KEY = \n  import.meta?.env?.VITE_GOOGLE_MAPS_API_KEY ||\n  (typeof process !== 'undefined' && process.env?.REACT_APP_GOOGLE_MAPS_API_KEY) ||\n  'AIzaSyCfi2HpBE2TdgX7s8kcGbUFWymctCD8tj4';\n\n// Google Maps Libraries\nexport const GOOGLE_MAPS_LIBRARIES = ['places', 'geometry'];\n\n// Default Map Options\nexport const DEFAULT_MAP_OPTIONS = {\n  disableDefaultUI: false,\n  zoomControl: true,\n  streetViewControl: false,\n  mapTypeControl: true,\n  fullscreenControl: true,\n  styles: [\n    {\n      featureType: 'poi',\n      elementType: 'labels',\n      stylers: [{ visibility: 'off' }]\n    }\n  ]\n};\n\n// Map Container Style\nexport const MAP_CONTAINER_STYLE = {\n  width: '100%',\n  height: '100%',\n  borderRadius: '8px'\n};\n\n// Default Center (New Delhi, India)\nexport const DEFAULT_CENTER = {\n  lat: 28.6139,\n  lng: 77.2090\n};"
+        }
+    ]
+}

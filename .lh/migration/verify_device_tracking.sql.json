@@ -1,0 +1,18 @@
+{
+    "sourceFile": "migration/verify_device_tracking.sql",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759743514227,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759743514227,
+            "name": "Commit-0",
+            "content": "-- ================================================\n-- VERIFICATION SCRIPT FOR DEVICE TRACKING UPDATE\n-- Run this script after applying the migration to verify changes\n-- ================================================\n\n-- Check that all tables have the required columns\nSELECT TABLE_NAME, COLUMN_NAME, IS_NULLABLE, DATA_TYPE\nFROM INFORMATION_SCHEMA.COLUMNS\nWHERE TABLE_NAME IN ('locations', 'location_events', 'stop_events')\nAND COLUMN_NAME IN ('user_id', 'device_id')\nORDER BY TABLE_NAME, COLUMN_NAME;\n\n-- Check for any NULL device_id values (should be 0 after migration)\nSELECT 'locations' as table_name, COUNT(*) as null_device_ids FROM locations WHERE device_id IS NULL\nUNION ALL\nSELECT 'location_events' as table_name, COUNT(*) as null_device_ids FROM location_events WHERE device_id IS NULL\nUNION ALL\nSELECT 'stop_events' as table_name, COUNT(*) as null_device_ids FROM stop_events WHERE device_id IS NULL;\n\n-- Check sample data to verify everything is working\nSELECT TOP 5 id, user_id, device_id FROM locations;\nSELECT TOP 5 id, user_id, device_id, event_type FROM location_events;\nSELECT TOP 5 id, user_id, device_id, stop_type FROM stop_events;"
+        }
+    ]
+}

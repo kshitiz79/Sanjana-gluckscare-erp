@@ -1,0 +1,18 @@
+{
+    "sourceFile": "Sql-Backend/src/version/AppVersionConfig.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759477988880,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759477988880,
+            "name": "Commit-0",
+            "content": "// Sql-Backend/src/version/AppVersionConfig.js\nconst { DataTypes } = require('sequelize');\n\nconst AppVersionConfig = (sequelize) => {\n  return sequelize.define('AppVersionConfig', {\n    id: {\n      type: DataTypes.UUID,\n      defaultValue: DataTypes.UUIDV4,\n      primaryKey: true\n    },\n    latest_version: {\n      type: DataTypes.STRING(20),\n      allowNull: false,\n      defaultValue: '1.0.0',\n      validate: {\n        is: /^\\d+\\.\\d+\\.\\d+$/\n      }\n    },\n    release_notes: {\n      type: DataTypes.TEXT\n    },\n    force_update: {\n      type: DataTypes.BOOLEAN,\n      defaultValue: false\n    },\n    minimum_required_version: {\n      type: DataTypes.STRING(20),\n      validate: {\n        is: /^\\d+\\.\\d+\\.\\d+$/\n      }\n    },\n    created_by: {\n      type: DataTypes.UUID,\n      references: {\n        model: 'users',\n        key: 'id'\n      }\n    },\n    updated_by: {\n      type: DataTypes.UUID,\n      references: {\n        model: 'users',\n        key: 'id'\n      }\n    }\n  }, {\n    tableName: 'app_version_configs',\n    timestamps: true,\n    underscored: true,\n    createdAt: 'created_at',\n    updatedAt: 'updated_at'\n  });\n};\n\nmodule.exports = AppVersionConfig;"
+        }
+    ]
+}

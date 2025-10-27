@@ -1,0 +1,22 @@
+{
+    "sourceFile": "Sql-Backend/src/location/locationRoutes.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1759553429995,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759560916916,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,31 +1,22 @@\n // src/location/locationRoutes.js\n \n const express = require('express');\n const router = express.Router();\n+const locationController = require('./locationController');\n \n // GET all locations\n-router.get('/', (req, res) => {\n-  require('./locationController').getAllLocations(req, res);\n-});\n+router.get('/', locationController.getAllLocations);\n \n // GET location by ID\n-router.get('/:id', (req, res) => {\n-  require('./locationController').getLocationById(req, res);\n-});\n+router.get('/:id', locationController.getLocationById);\n \n // CREATE a new location\n-router.post('/', (req, res) => {\n-  require('./locationController').createLocation(req, res);\n-});\n+router.post('/', locationController.createLocation);\n \n // UPDATE a location\n-router.put('/:id', (req, res) => {\n-  require('./locationController').updateLocation(req, res);\n-});\n+router.put('/:id', locationController.updateLocation);\n \n // DELETE a location\n-router.delete('/:id', (req, res) => {\n-  require('./locationController').deleteLocation(req, res);\n-});\n+router.delete('/:id', locationController.deleteLocation);\n \n module.exports = router;\n\\ No newline at end of file\n"
+                }
+            ],
+            "date": 1759553429995,
+            "name": "Commit-0",
+            "content": "// src/location/locationRoutes.js\n\nconst express = require('express');\nconst router = express.Router();\n\n// GET all locations\nrouter.get('/', (req, res) => {\n  require('./locationController').getAllLocations(req, res);\n});\n\n// GET location by ID\nrouter.get('/:id', (req, res) => {\n  require('./locationController').getLocationById(req, res);\n});\n\n// CREATE a new location\nrouter.post('/', (req, res) => {\n  require('./locationController').createLocation(req, res);\n});\n\n// UPDATE a location\nrouter.put('/:id', (req, res) => {\n  require('./locationController').updateLocation(req, res);\n});\n\n// DELETE a location\nrouter.delete('/:id', (req, res) => {\n  require('./locationController').deleteLocation(req, res);\n});\n\nmodule.exports = router;"
+        }
+    ]
+}

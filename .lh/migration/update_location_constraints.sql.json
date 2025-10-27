@@ -1,0 +1,22 @@
+{
+    "sourceFile": "migration/update_location_constraints.sql",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1759578052154,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759578068808,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,15 +1,15 @@\n -- Update constraints for location tracking tables\n -- Make user_id optional and device_id compulsory\n \n -- For locations table\n+UPDATE locations SET user_id = NULL WHERE user_id IS NOT NULL;\n ALTER TABLE locations ALTER COLUMN user_id DROP NOT NULL;\n-ALTER TABLE locations ALTER COLUMN device_id SET NOT NULL;\n \n -- For location_events table\n+UPDATE location_events SET user_id = NULL WHERE user_id IS NOT NULL;\n ALTER TABLE location_events ALTER COLUMN user_id DROP NOT NULL;\n-ALTER TABLE location_events ALTER COLUMN device_id SET NOT NULL;\n \n -- For stop_events table\n-ALTER TABLE stop_events ADD COLUMN device_id VARCHAR;\n\\ No newline at end of file\n-ALTER TABLE stop_events ALTER COLUMN user_id DROP NOT NULL;\n-ALTER TABLE stop_events ALTER COLUMN device_id SET NOT NULL;\n+ALTER TABLE stop_events ADD COLUMN device_id VARCHAR(255);\n+UPDATE stop_events SET user_id = NULL WHERE user_id IS NOT NULL;\n+ALTER TABLE stop_events ALTER COLUMN user_id DROP NOT NULL;\n\\ No newline at end of file\n"
+                }
+            ],
+            "date": 1759578052154,
+            "name": "Commit-0",
+            "content": "-- Update constraints for location tracking tables\n-- Make user_id optional and device_id compulsory\n\n-- For locations table\nALTER TABLE locations ALTER COLUMN user_id DROP NOT NULL;\nALTER TABLE locations ALTER COLUMN device_id SET NOT NULL;\n\n-- For location_events table\nALTER TABLE location_events ALTER COLUMN user_id DROP NOT NULL;\nALTER TABLE location_events ALTER COLUMN device_id SET NOT NULL;\n\n-- For stop_events table\nALTER TABLE stop_events ADD COLUMN device_id VARCHAR;\nALTER TABLE stop_events ALTER COLUMN user_id DROP NOT NULL;\nALTER TABLE stop_events ALTER COLUMN device_id SET NOT NULL;"
+        }
+    ]
+}

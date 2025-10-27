@@ -1,0 +1,18 @@
+{
+    "sourceFile": "migration/SUMMARY_OF_FILES.md",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759743514226,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759743514226,
+            "name": "Commit-0",
+            "content": "# Summary of Migration Files\n\nThis document provides an overview of all the files created to update the location tracking system.\n\n## Core Migration Files\n\n### 1. `final_location_tracking_update.txt`\n- **Type**: Plain text file\n- **Purpose**: Contains the correct PostgreSQL commands for updating the schema\n- **Status**: Ready to use\n- **Recommendation**: Use this file for running the actual migration\n\n### 2. `final_location_tracking_update.sql`\n- **Type**: SQL file\n- **Purpose**: Same commands as the text file but in SQL format\n- **Status**: Contains correct PostgreSQL syntax but shows false positive errors in IDE\n- **Recommendation**: Reference only; use the text file for actual migration\n\n## Documentation Files\n\n### 3. `README_FINAL.md`\n- **Type**: Markdown documentation\n- **Purpose**: Detailed instructions for applying the migration\n- **Status**: Complete\n- **Includes**: \n  - Step-by-step migration process\n  - Troubleshooting guide\n  - Explanation of syntax issues\n  - Testing recommendations\n\n### 4. `SUMMARY_OF_FILES.md`\n- **Type**: Markdown documentation\n- **Purpose**: This file - overview of all migration files\n- **Status**: Complete\n\n## Model Files Updated\n\nThe following backend model files have been updated to reflect the new schema requirements:\n\n1. `src/location/Location.js` - Updated to make user_id optional and device_id required\n2. `src/locationEvent/LocationEvent.js` - Updated to make user_id optional and device_id required\n3. `src/stopEvents/StopEvents.js` - Updated to make user_id optional and device_id required\n\n## What These Changes Accomplish\n\n1. **Enable Background Tracking**: By making user_id optional, location data can be recorded even when a user is not logged in\n2. **Device Identification**: By making device_id required, each device can be uniquely identified for tracking purposes\n3. **Data Consistency**: All location tracking tables now have consistent schema requirements\n4. **Offline Capability**: The location tracking service can work even when the app is closed\n\n## Migration Process Summary\n\n1. Backup your database\n2. Run the commands from `final_location_tracking_update.txt` in your PostgreSQL database\n3. Restart your backend server\n4. Test location tracking functionality\n5. Verify that location data can be recorded without an active user session\n\n## Important Notes\n\n- The migration handles existing NULL values by setting them to default values before applying NOT NULL constraints\n- The IDE's SQL linter shows false positive errors due to incorrect dialect configuration\n- Always backup your database before running schema migrations\n- Test thoroughly after applying these changes"
+        }
+    ]
+}

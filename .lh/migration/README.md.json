@@ -1,0 +1,18 @@
+{
+    "sourceFile": "migration/README.md",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759743514226,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759743514226,
+            "name": "Commit-0",
+            "content": "# Location Tracking Columns Migration\n\n## Overview\nThis migration adds missing columns to the `locations` table that are defined in the Sequelize model but missing from the actual database schema.\n\n## Files\n- `add_missing_location_columns.sql` - SQL Server syntax (for IDE compatibility)\n- `add_missing_location_columns.psql` - PostgreSQL syntax (for actual database execution)\n\n## Columns Added\n1. `battery_level` (INTEGER) - Battery level of the device\n2. `network_type` (VARCHAR(20)) - Type of network connection with default value 'unknown'\n\n## How to Execute\nFor PostgreSQL database, use the `.psql` file:\n```bash\npsql -U your_username -d your_database_name -f add_missing_location_columns.psql\n```\n\n## Verification\nAfter execution, the script will display the columns in the `locations` table to verify that the migration was successful.\n\n## Notes\n- The `.sql` file is provided for IDE compatibility only\n- Always use the `.psql` file for actual PostgreSQL database migrations\n- The migration uses conditional checks to prevent errors if columns already exist"
+        }
+    ]
+}

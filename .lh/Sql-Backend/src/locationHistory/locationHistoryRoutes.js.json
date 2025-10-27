@@ -1,0 +1,18 @@
+{
+    "sourceFile": "Sql-Backend/src/locationHistory/locationHistoryRoutes.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759560916907,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759560916907,
+            "name": "Commit-0",
+            "content": "const express = require('express');\nconst router = express.Router();\nconst locationHistoryController = require('./locationHistoryController');\n\n// GET all location histories\nrouter.get('/', locationHistoryController.getAllLocationHistories);\n\n// GET location history by ID\nrouter.get('/:id', locationHistoryController.getLocationHistoryById);\n\n// CREATE a new location history\nrouter.post('/', locationHistoryController.createLocationHistory);\n\n// UPDATE a location history\nrouter.put('/:id', locationHistoryController.updateLocationHistory);\n\n// DELETE a location history\nrouter.delete('/:id', locationHistoryController.deleteLocationHistory);\n\nmodule.exports = router;"
+        }
+    ]
+}

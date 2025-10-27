@@ -1,0 +1,18 @@
+{
+    "sourceFile": "migration/apply_location_updates.sh",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759743514227,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759743514227,
+            "name": "Commit-0",
+            "content": "#!/bin/bash\n\n# ================================================\n# Apply Location Tracking Schema Updates\n# ================================================\n\n# Check if psql is installed\nif ! command -v psql &> /dev/null\nthen\n    echo \"psql could not be found. Please install PostgreSQL client tools.\"\n    exit 1\nfi\n\n# Default values - modify these as needed\nDB_HOST=\"localhost\"\nDB_PORT=\"5432\"\nDB_NAME=\"gluckscare_erp_production\"\nDB_USER=\"postgres\"\n\n# Print usage\nusage() {\n    echo \"Usage: $0 [OPTIONS]\"\n    echo \"Apply location tracking schema updates to PostgreSQL database\"\n    echo \"\"\n    echo \"Options:\"\n    echo \"  -h, --host HOST     Database host (default: $DB_HOST)\"\n    echo \"  -p, --port PORT     Database port (default: $DB_PORT)\"\n    echo \"  -d, --database DB   Database name (default: $DB_NAME)\"\n    echo \"  -u, --user USER     Database user (default: $DB_USER)\"\n    echo \"  --help              Show this help message\"\n    echo \"\"\n    echo \"Example:\"\n    echo \"  $0 -d mydatabase -u myuser\"\n}\n\n# Parse command line arguments\nwhile [[ $# -gt 0 ]]\ndo\n    key=\"$1\"\n    case $key in\n        -h|--host)\n        DB_HOST=\"$2\"\n        shift\n        shift\n        ;;\n        -p|--port)\n        DB_PORT=\"$2\"\n        shift\n        shift\n        ;;\n        -d|--database)\n        DB_NAME=\"$2\"\n        shift\n        shift\n        ;;\n        -u|--user)\n        DB_USER=\"$2\"\n        shift\n        shift\n        ;;\n        --help)\n        usage\n        exit 0\n        ;;\n        *)\n        echo \"Unknown option: $1\"\n        usage\n        exit 1\n        ;;\n    esac\ndone\n\n# Check if migration file exists\nMIGRATION_FILE=\"final_location_tracking_update.txt\"\nif [ ! -f \"$MIGRATION_FILE\" ]; then\n    echo \"Migration file not found: $MIGRATION_FILE\"\n    echo \"Please run this script from the migration directory.\"\n    exit 1\nfi\n\n# Confirm before proceeding\necho \"This script will apply the following changes to your database:\"\necho \"  Host: $DB_HOST\"\necho \"  Port: $DB_PORT\"\necho \"  Database: $DB_NAME\"\necho \"  User: $DB_USER\"\necho \"\"\necho \"The changes include:\"\necho \"  1. Making user_id optional in all location tracking tables\"\necho \"  2. Making device_id compulsory in all location tracking tables\"\necho \"  3. Adding device_id column to stop_events table (if needed)\"\necho \"\"\nread -p \"Do you want to proceed? (yes/no): \" -n 1 -r\necho\nif [[ ! $REPLY =~ ^[Yy]$ ]]\nthen\n    echo \"Migration cancelled.\"\n    exit 0\nfi\n\n# Apply the migration\necho \"Applying migration...\"\nPGPASSWORD=\"$DB_PASSWORD\" psql -h \"$DB_HOST\" -p \"$DB_PORT\" -d \"$DB_NAME\" -U \"$DB_USER\" -f \"$MIGRATION_FILE\"\n\nif [ $? -eq 0 ]; then\n    echo \"Migration applied successfully!\"\n    echo \"\"\n    echo \"Next steps:\"\n    echo \"1. Restart your backend server\"\n    echo \"2. Test location tracking functionality\"\n    echo \"3. Verify that location data can be recorded even when a user is not logged in\"\nelse\n    echo \"Migration failed. Please check the error messages above.\"\n    exit 1\nfi"
+        }
+    ]
+}

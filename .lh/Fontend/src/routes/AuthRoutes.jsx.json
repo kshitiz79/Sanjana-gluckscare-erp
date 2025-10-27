@@ -1,0 +1,30 @@
+{
+    "sourceFile": "Fontend/src/routes/AuthRoutes.jsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 3,
+            "patches": [
+                {
+                    "date": 1758627708191,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1758627736459,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -0,0 +1,15 @@\n+// src/routes/AuthRoutes.jsx\n+import React from \"react\";\n+import { Routes, Route } from \"react-router-dom\";\n+import Login from \"../pages/Auth/Login\";\n+\n+const AuthRoutes = () => {\n+  return (\n+    <Routes>\n+      <Route path=\"login/\" element={<Login />} />\n+     \n+    </Routes>\n+  );\n+};\n+\n+export default AuthRoutes;\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1758627745932,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -0,0 +1,15 @@\n+// src/routes/AuthRoutes.jsx\n+import React from \"react\";\n+import { Routes, Route } from \"react-router-dom\";\n+import Login from \"../pages/Auth/Login\";\n+\n+const AuthRoutes = () => {\n+  return (\n+    <Routes>\n+      <Route path=\"/login/\" element={<Login />} />\n+     \n+    </Routes>\n+  );\n+};\n+\n+export default AuthRoutes;\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1758627768583,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -5,38 +5,8 @@\n \n const AuthRoutes = () => {\n   return (\n     <Routes>\n-      <Route path=\"/login/\" element={<Login />} />\n-     \n-    </Routes>\n-  );\n-};\n-\n-export default AuthRoutes;\n-// src/routes/AuthRoutes.jsx\n-import React from \"react\";\n-import { Routes, Route } from \"react-router-dom\";\n-import Login from \"../pages/Auth/Login\";\n-\n-const AuthRoutes = () => {\n-  return (\n-    <Routes>\n-      <Route path=\"login/\" element={<Login />} />\n-     \n-    </Routes>\n-  );\n-};\n-\n-export default AuthRoutes;\n-// src/routes/AuthRoutes.jsx\n-import React from \"react\";\n-import { Routes, Route } from \"react-router-dom\";\n-import Login from \"../pages/Auth/Login\";\n-\n-const AuthRoutes = () => {\n-  return (\n-    <Routes>\n       <Route path=\"/\" element={<Login />} />\n      \n     </Routes>\n   );\n"
+                }
+            ],
+            "date": 1758627708191,
+            "name": "Commit-0",
+            "content": "// src/routes/AuthRoutes.jsx\nimport React from \"react\";\nimport { Routes, Route } from \"react-router-dom\";\nimport Login from \"../pages/Auth/Login\";\n\nconst AuthRoutes = () => {\n  return (\n    <Routes>\n      <Route path=\"/\" element={<Login />} />\n     \n    </Routes>\n  );\n};\n\nexport default AuthRoutes;"
+        }
+    ]
+}

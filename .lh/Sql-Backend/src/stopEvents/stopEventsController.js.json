@@ -1,0 +1,18 @@
+{
+    "sourceFile": "Sql-Backend/src/stopEvents/stopEventsController.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759560916906,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759560916906,
+            "name": "Commit-0",
+            "content": "// src/stopEvents/stopEventsController.js\n\n// GET all stop events\nconst getAllStopEvents = async (req, res) => {\n  try {\n    const { StopEvents } = req.app.get('models');\n    const stopEvents = await StopEvents.findAll();\n    res.json({\n      success: true,\n      count: stopEvents.length,\n      data: stopEvents\n    });\n  } catch (error) {\n    res.status(500).json({\n      success: false,\n      message: error.message\n    });\n  }\n};\n\n// GET stop event by ID\nconst getStopEventById = async (req, res) => {\n  try {\n    const { StopEvents } = req.app.get('models');\n    const stopEvent = await StopEvents.findByPk(req.params.id);\n    if (!stopEvent) {\n      return res.status(404).json({\n        success: false,\n        message: 'Stop event not found'\n      });\n    }\n    res.json({\n      success: true,\n      data: stopEvent\n    });\n  } catch (error) {\n    res.status(500).json({\n      success: false,\n      message: error.message\n    });\n  }\n};\n\n// CREATE a new stop event\nconst createStopEvent = async (req, res) => {\n  try {\n    const { StopEvents } = req.app.get('models');\n    const stopEvent = await StopEvents.create(req.body);\n    res.status(201).json({\n      success: true,\n      data: stopEvent\n    });\n  } catch (error) {\n    res.status(400).json({\n      success: false,\n      message: error.message\n    });\n  }\n};\n\n// UPDATE a stop event\nconst updateStopEvent = async (req, res) => {\n  try {\n    const { StopEvents } = req.app.get('models');\n    const stopEvent = await StopEvents.findByPk(req.params.id);\n    if (!stopEvent) {\n      return res.status(404).json({\n        success: false,\n        message: 'Stop event not found'\n      });\n    }\n    \n    await stopEvent.update(req.body);\n    res.json({\n      success: true,\n      data: stopEvent\n    });\n  } catch (error) {\n    res.status(400).json({\n      success: false,\n      message: error.message\n    });\n  }\n};\n\n// DELETE a stop event\nconst deleteStopEvent = async (req, res) => {\n  try {\n    const { StopEvents } = req.app.get('models');\n    const stopEvent = await StopEvents.findByPk(req.params.id);\n    if (!stopEvent) {\n      return res.status(404).json({\n        success: false,\n        message: 'Stop event not found'\n      });\n    }\n    \n    await stopEvent.destroy();\n    res.json({\n      success: true,\n      message: 'Stop event deleted successfully'\n    });\n  } catch (error) {\n    res.status(500).json({\n      success: false,\n      message: error.message\n    });\n  }\n};\n\nmodule.exports = {\n  getAllStopEvents,\n  getStopEventById,\n  createStopEvent,\n  updateStopEvent,\n  deleteStopEvent\n};"
+        }
+    ]
+}

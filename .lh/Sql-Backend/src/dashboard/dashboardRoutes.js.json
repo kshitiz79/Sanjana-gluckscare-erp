@@ -1,0 +1,18 @@
+{
+    "sourceFile": "Sql-Backend/src/dashboard/dashboardRoutes.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759135408954,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759135408954,
+            "name": "Commit-0",
+            "content": "const express = require('express');\nconst router = express.Router();\nconst { authMiddleware } = require('../middleware/authMiddleware');\nconst { getUserDashboard } = require('./dashboardController');\n\n/**\n * @route   GET /api/dashboard/user\n * @desc    Get comprehensive user dashboard data\n * @access  Private (Authenticated users only)\n */\nrouter.get('/user', authMiddleware, getUserDashboard);\n\nmodule.exports = router;"
+        }
+    ]
+}

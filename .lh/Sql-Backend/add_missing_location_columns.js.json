@@ -1,0 +1,18 @@
+{
+    "sourceFile": "Sql-Backend/add_missing_location_columns.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759720900759,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759720900759,
+            "name": "Commit-0",
+            "content": "const { sequelize } = require('./src/config/database');\n\nasync function addMissingColumns() {\n  try {\n    await sequelize.authenticate();\n    console.log('Connected to database');\n    \n    // Check if battery_level column exists\n    const batteryLevelExists = await sequelize.query(`\n      SELECT column_name \n      FROM information_schema.columns \n      WHERE table_name = 'locations' AND column_name = 'battery_level'\n    `, { type: sequelize.QueryTypes.SELECT });\n    \n    if (batteryLevelExists.length === 0) {\n      console.log('Adding battery_level column...');\n      await sequelize.query(`\n        ALTER TABLE locations \n        ADD COLUMN battery_level INTEGER\n      `);\n      console.log('battery_level column added successfully');\n    } else {\n      console.log('battery_level column already exists');\n    }\n    \n    // Check if network_type column exists\n    const networkTypeExists = await sequelize.query(`\n      SELECT column_name \n      FROM information_schema.columns \n      WHERE table_name = 'locations' AND column_name = 'network_type'\n    `, { type: sequelize.QueryTypes.SELECT });\n    \n    if (networkTypeExists.length === 0) {\n      console.log('Adding network_type column...');\n      await sequelize.query(`\n        ALTER TABLE locations \n        ADD COLUMN network_type VARCHAR(20) DEFAULT 'unknown'\n      `);\n      console.log('network_type column added successfully');\n    } else {\n      console.log('network_type column already exists');\n    }\n    \n    console.log('Migration completed successfully');\n    \n  } catch (err) {\n    console.error('Error during migration:', err);\n  } finally {\n    await sequelize.close();\n  }\n}\n\naddMissingColumns();"
+        }
+    ]
+}

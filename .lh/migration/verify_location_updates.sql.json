@@ -1,0 +1,18 @@
+{
+    "sourceFile": "migration/verify_location_updates.sql",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759743514227,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759743514227,
+            "name": "Commit-0",
+            "content": "-- ================================================\n-- VERIFICATION SCRIPT FOR LOCATION TRACKING UPDATES\n-- Run this script after applying the migration to verify changes\n-- ================================================\n\n-- Verify that device_id column exists in all tables\nSELECT column_name, is_nullable \nFROM information_schema.columns \nWHERE table_name = 'locations' AND column_name = 'device_id';\n\nSELECT column_name, is_nullable \nFROM information_schema.columns \nWHERE table_name = 'location_events' AND column_name = 'device_id';\n\nSELECT column_name, is_nullable \nFROM information_schema.columns \nWHERE table_name = 'stop_events' AND column_name = 'device_id';\n\n-- Verify that user_id column is nullable in all tables\nSELECT column_name, is_nullable \nFROM information_schema.columns \nWHERE table_name = 'locations' AND column_name = 'user_id';\n\nSELECT column_name, is_nullable \nFROM information_schema.columns \nWHERE table_name = 'location_events' AND column_name = 'user_id';\n\nSELECT column_name, is_nullable \nFROM information_schema.columns \nWHERE table_name = 'stop_events' AND column_name = 'user_id';\n\n-- Check for any NULL device_id values (should be 0 after migration)\nSELECT COUNT(*) as null_device_ids FROM locations WHERE device_id IS NULL;\nSELECT COUNT(*) as null_device_ids FROM location_events WHERE device_id IS NULL;\nSELECT COUNT(*) as null_device_ids FROM stop_events WHERE device_id IS NULL;\n\n-- Check sample data to verify everything is working (remove LIMIT for compatibility)\nSELECT id, user_id, device_id FROM locations;\nSELECT id, user_id, device_id, event_type FROM location_events;\nSELECT id, user_id, device_id, stop_type FROM stop_events;"
+        }
+    ]
+}

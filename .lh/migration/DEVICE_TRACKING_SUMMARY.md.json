@@ -1,0 +1,18 @@
+{
+    "sourceFile": "migration/DEVICE_TRACKING_SUMMARY.md",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759743514227,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759743514227,
+            "name": "Commit-0",
+            "content": "# Device Tracking System Update - Summary\n\n## Project Goal\nEnable location tracking to work even when the app is closed by making `user_id` optional and `device_id` compulsory.\n\n## What Was Accomplished\n\n### 1. Database Schema Updates\n- Made `user_id` optional (allows NULL values) in all location tracking tables\n- Ensured `device_id` column exists and is compulsory (NOT NULL) in all location tracking tables\n- Updated tables: locations, location_events, stop_events\n\n### 2. Files Created\n1. `final_device_tracking_script.sql` - Main migration script\n2. `README_DEVICE_TRACKING.md` - Instructions for applying the update\n3. `verify_device_tracking.sql` - Script to verify the migration\n4. `DEVICE_TRACKING_SUMMARY.md` - This document\n\n### 3. Key Features Enabled\n- Background location tracking without active user session\n- Device-specific identification for all location data\n- Consistent schema across all location tracking tables\n\n## How to Apply the Update\n\n1. Backup your database\n2. Run `final_device_tracking_script.sql` against your database\n3. Restart your backend server\n4. Verify the update with `verify_device_tracking.sql`\n\n## API Usage Changes\n\nWhen sending location tracking requests:\n- Send `null` instead of empty strings for `user_id` when no user is logged in\n- Always include a valid `device_id`\n\n### Correct Format:\n```json\n{\n  \"user_id\": null,\n  \"device_id\": \"787324982394\",\n  \"event_type\": \"movement_start\",\n  \"latitude\": 28.613939,\n  \"longitude\": 77.209021,\n  \"timestamp\": \"2025-10-04T10:30:00Z\"\n}\n```\n\n## Testing Recommendations\n\n1. Verify location tracking works when the app is in the background\n2. Confirm location data is recorded without an active user session\n3. Check that each device is properly identified by its device_id\n4. Ensure existing location functionality remains intact\n\n## Success Criteria\n\nThe update is successful when:\n- Location data can be recorded with `user_id` = null\n- All location entries include a valid `device_id`\n- No database constraint violations occur\n- Existing location functionality continues to work\n\nThis update fulfills the original requirement to make location tracking work even when the app is closed."
+        }
+    ]
+}

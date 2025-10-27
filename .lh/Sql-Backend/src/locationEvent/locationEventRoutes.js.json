@@ -1,0 +1,18 @@
+{
+    "sourceFile": "Sql-Backend/src/locationEvent/locationEventRoutes.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759553806188,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759553806188,
+            "name": "Commit-0",
+            "content": "const express = require('express');\nconst router = express.Router();\nconst locationEventController = require('./locationEventController');\n\n// GET all location events\nrouter.get('/', locationEventController.getAllLocationEvents);\n\n// GET location event by ID\nrouter.get('/:id', locationEventController.getLocationEventById);\n\n// CREATE a new location event\nrouter.post('/', locationEventController.createLocationEvent);\n\n// UPDATE a location event\nrouter.put('/:id', locationEventController.updateLocationEvent);\n\n// DELETE a location event\nrouter.delete('/:id', locationEventController.deleteLocationEvent);\n\nmodule.exports = router;"
+        }
+    ]
+}

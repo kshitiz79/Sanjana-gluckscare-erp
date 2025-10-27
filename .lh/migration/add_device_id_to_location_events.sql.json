@@ -1,0 +1,18 @@
+{
+    "sourceFile": "migration/add_device_id_to_location_events.sql",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759557970193,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759557970193,
+            "name": "Commit-0",
+            "content": "-- Add device_id column to location_events table\nALTER TABLE location_events\nADD device_id VARCHAR(255);\n\n-- Create index for better query performance on device_id\nCREATE INDEX location_events_device_id_idx ON location_events (device_id);"
+        }
+    ]
+}

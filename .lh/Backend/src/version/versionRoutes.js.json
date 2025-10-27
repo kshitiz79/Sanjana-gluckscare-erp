@@ -1,0 +1,18 @@
+{
+    "sourceFile": "Backend/src/version/versionRoutes.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759477333232,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759477333232,
+            "name": "Commit-0",
+            "content": "// Backend/src/version/versionRoutes.js\nconst express = require('express');\nconst router = express.Router();\nconst {\n    checkAppVersion,\n    getVersionHistory,\n    getLatestVersionCheck,\n    updateVersionCheck,\n    getAllVersionChecks,\n    setAppConfiguration,\n    sendUpdateNotification,\n    getUserVersionStatus,\n    setLatestAppVersion,\n    getLatestAppVersion\n} = require('./versionController');\n\nconst {\n    sendVersionUpdateNotification,\n    getUsersNeedingUpdate,\n    notifyOutdatedUsers,\n    getVersionNotificationHistory\n} = require('./versionNotificationController');\n\n// Import authentication middleware (following project pattern)\nconst auth = require('../middleware/authMiddleware');\n\n// User routes\nrouter.post('/check', auth, checkAppVersion); // Check app version\nrouter.get('/history', auth, getVersionHistory); // Get user's version history\nrouter.get('/latest', auth, getLatestVersionCheck); // Get latest version check\nrouter.put('/:id', auth, updateVersionCheck); // Update version check (skip, mark as prompted, etc.)\n\n// Admin routes\nrouter.get('/admin/all', auth, getAllVersionChecks); // Get all version checks (Admin only) - Legacy\nrouter.get('/admin/users', auth, getAllVersionChecks); // Get all users with version status (Admin only)\nrouter.get('/admin/user/:userId', auth, getUserVersionStatus); // Get specific user version status\nrouter.post('/admin/config', auth, setAppConfiguration); // Set app configuration (Admin only)\nrouter.post('/admin/set-latest-version', auth, setLatestAppVersion); // Set latest app version (Admin only)\nrouter.get('/admin/get-latest-version', auth, getLatestAppVersion); // Get latest app version (Admin only)\n\n// Notification routes (Enhanced)\nrouter.post('/admin/notify-update', auth, sendUpdateNotification); // Legacy: Send update notification to users\nrouter.post('/admin/notifications/send', auth, sendVersionUpdateNotification); // Enhanced: Send version update notification\nrouter.get('/admin/notifications/users-needing-update', auth, getUsersNeedingUpdate); // Get users who need updates\nrouter.post('/admin/notifications/notify-outdated', auth, notifyOutdatedUsers); // Notify all outdated users\nrouter.get('/admin/notifications/history', auth, getVersionNotificationHistory); // Get notification history\n\nmodule.exports = router;\n```"
+        }
+    ]
+}

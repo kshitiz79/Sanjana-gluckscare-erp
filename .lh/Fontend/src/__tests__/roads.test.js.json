@@ -1,0 +1,18 @@
+{
+    "sourceFile": "Fontend/src/__tests__/roads.test.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759725399243,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759725399243,
+            "name": "Commit-0",
+            "content": "// __tests__/roads.test.js\n// Unit tests for roads service\n\n// This is a placeholder for unit tests\n// In a real implementation, you would use Jest or another testing framework\n\n/*\nSample test structure:\n\nimport { snapRouteToRoads, smoothRoute } from '../services/roads.js';\n\ndescribe('roads service', () => {\n  describe('smoothRoute', () => {\n    it('should smooth a route using moving average', () => {\n      // Test implementation\n    });\n  });\n\n  describe('snapRouteToRoads', () => {\n    it('should call Google Roads API and process response', () => {\n      // Test implementation\n    });\n  });\n});\n*/\n\n// Export nothing to satisfy module system\nexport {};"
+        }
+    ]
+}

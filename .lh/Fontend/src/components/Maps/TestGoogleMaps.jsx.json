@@ -1,0 +1,18 @@
+{
+    "sourceFile": "Fontend/src/components/Maps/TestGoogleMaps.jsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759241525964,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759241525964,
+            "name": "Commit-0",
+            "content": "import React from 'react';\nimport { LoadScript, GoogleMap } from '@react-google-maps/api';\n\nconst TestGoogleMaps = () => {\n  const mapContainerStyle = {\n    width: '100%',\n    height: '400px'\n  };\n\n  const center = {\n    lat: 28.6139,\n    lng: 77.2090\n  };\n\n  return (\n    <div className=\"p-4\">\n      <h2 className=\"text-xl font-bold mb-4\">Google Maps Test</h2>\n      <LoadScript\n        googleMapsApiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY || \"AIzaSyCfi2HpBE2TdgX7s8kcGbUFWymctCD8tj4\"}\n        loadingElement={\n          <div className=\"h-64 flex items-center justify-center\">\n            <div className=\"animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500\"></div>\n            <span className=\"ml-3\">Loading Google Maps...</span>\n          </div>\n        }\n        errorLoadingElement={\n          <div className=\"h-64 flex items-center justify-center bg-red-100 rounded-lg\">\n            <div className=\"text-center\">\n              <div className=\"text-red-500 font-bold\">Error loading Google Maps</div>\n              <div className=\"text-red-400 mt-2\">Please check your API key and internet connection</div>\n            </div>\n          </div>\n        }\n      >\n        <GoogleMap\n          mapContainerStyle={mapContainerStyle}\n          center={center}\n          zoom={10}\n        >\n          <div className=\"absolute top-4 left-4 bg-white p-2 rounded shadow\">\n            <p className=\"font-semibold\">Google Maps is working correctly!</p>\n          </div>\n        </GoogleMap>\n      </LoadScript>\n    </div>\n  );\n};\n\nexport default TestGoogleMaps;"
+        }
+    ]
+}

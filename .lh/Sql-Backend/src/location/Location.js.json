@@ -1,0 +1,34 @@
+{
+    "sourceFile": "Sql-Backend/src/location/Location.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 4,
+            "patches": [
+                {
+                    "date": 1759470248569,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759473517068,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -11,28 +11,31 @@\n       type: DataTypes.UUID,\n       allowNull: false,\n       references: { model: 'users', key: 'id' }\n     },\n-    coordinates: {\n-      type: DataTypes.GEOMETRY('POINT', 4326), // PostGIS POINT, SRID 4326 (WGS84)\n+    latitude: {\n+      type: DataTypes.DECIMAL(10, 8),\n       allowNull: false\n     },\n+    longitude: {\n+      type: DataTypes.DECIMAL(11, 8),\n+      allowNull: false\n+    },\n     timestamp: {\n       type: DataTypes.DATE,\n       defaultValue: DataTypes.NOW,\n       allowNull: false\n     },\n     accuracy: {\n-      type: DataTypes.FLOAT, // GPS accuracy (meters)\n+      type: DataTypes.FLOAT,\n       allowNull: true\n     }\n   }, {\n     tableName: 'locations',\n     timestamps: true,\n     underscored: true,\n     indexes: [\n-      { type: 'SPATIAL', fields: ['coordinates'] }, // GIST index for geospatial queries\n-      { fields: ['user_id', 'timestamp'] } // For aggregation\n+      { fields: ['user_id', 'timestamp'] }\n     ]\n   });\n };\n \n"
+                },
+                {
+                    "date": 1759555511677,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -11,8 +11,12 @@\n       type: DataTypes.UUID,\n       allowNull: false,\n       references: { model: 'users', key: 'id' }\n     },\n+    device_id: {\n+      type: DataTypes.STRING,\n+      allowNull: true\n+    },\n     latitude: {\n       type: DataTypes.DECIMAL(10, 8),\n       allowNull: false\n     },\n"
+                },
+                {
+                    "date": 1759555897743,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -31,8 +31,16 @@\n     },\n     accuracy: {\n       type: DataTypes.FLOAT,\n       allowNull: true\n+    },\n+    battery_level: {\n+      type: DataTypes.INTEGER,\n+      allowNull: true\n+    },\n+    network_type: {\n+      type: DataTypes.STRING,\n+      allowNull: true\n     }\n   }, {\n     tableName: 'locations',\n     timestamps: true,\n"
+                },
+                {
+                    "date": 1759561175831,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -8,14 +8,14 @@\n       primaryKey: true\n     },\n     user_id: {\n       type: DataTypes.UUID,\n-      allowNull: false,\n+      allowNull: true,\n       references: { model: 'users', key: 'id' }\n     },\n     device_id: {\n       type: DataTypes.STRING,\n-      allowNull: true\n+      allowNull: false\n     },\n     latitude: {\n       type: DataTypes.DECIMAL(10, 8),\n       allowNull: false\n"
+                }
+            ],
+            "date": 1759470248569,
+            "name": "Commit-0",
+            "content": "const { DataTypes } = require('sequelize');\n\nconst Location = (sequelize) => {\n  return sequelize.define('Location', {\n    id: {\n      type: DataTypes.UUID,\n      defaultValue: DataTypes.UUIDV4,\n      primaryKey: true\n    },\n    user_id: {\n      type: DataTypes.UUID,\n      allowNull: false,\n      references: { model: 'users', key: 'id' }\n    },\n    coordinates: {\n      type: DataTypes.GEOMETRY('POINT', 4326), // PostGIS POINT, SRID 4326 (WGS84)\n      allowNull: false\n    },\n    timestamp: {\n      type: DataTypes.DATE,\n      defaultValue: DataTypes.NOW,\n      allowNull: false\n    },\n    accuracy: {\n      type: DataTypes.FLOAT, // GPS accuracy (meters)\n      allowNull: true\n    }\n  }, {\n    tableName: 'locations',\n    timestamps: true,\n    underscored: true,\n    indexes: [\n      { type: 'SPATIAL', fields: ['coordinates'] }, // GIST index for geospatial queries\n      { fields: ['user_id', 'timestamp'] } // For aggregation\n    ]\n  });\n};\n\nmodule.exports = Location;"
+        }
+    ]
+}

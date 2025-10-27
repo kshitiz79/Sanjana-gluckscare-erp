@@ -1,0 +1,18 @@
+{
+    "sourceFile": "migration/postgres_make_device_id_compulsory_locations.psql",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759743514226,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759743514226,
+            "name": "Commit-0",
+            "content": "-- Make device_id compulsory in locations table (PostgreSQL syntax)\n-- This script should be run on the actual PostgreSQL database\nALTER TABLE locations ALTER COLUMN device_id SET NOT NULL;"
+        }
+    ]
+}

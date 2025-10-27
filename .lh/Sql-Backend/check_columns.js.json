@@ -1,0 +1,18 @@
+{
+    "sourceFile": "Sql-Backend/check_columns.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759720887196,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759720887196,
+            "name": "Commit-0",
+            "content": "const { sequelize } = require('./src/config/database');\n\nasync function checkColumns() {\n  try {\n    await sequelize.authenticate();\n    console.log('Connected to database');\n    \n    const query = `\n      SELECT column_name, data_type, is_nullable \n      FROM information_schema.columns \n      WHERE table_name = 'locations' \n      ORDER BY ordinal_position\n    `;\n    \n    const result = await sequelize.query(query, { type: sequelize.QueryTypes.SELECT });\n    console.log('Columns in locations table:');\n    result.forEach(row => {\n      console.log(`  ${row.column_name} (${row.data_type}, nullable: ${row.is_nullable})`);\n    });\n    \n    // Check specifically for battery_level and network_type\n    const checkColumns = ['battery_level', 'network_type'];\n    checkColumns.forEach(column => {\n      const exists = result.some(row => row.column_name === column);\n      console.log(`Column '${column}' exists: ${exists}`);\n    });\n    \n  } catch (err) {\n    console.error('Error:', err);\n  } finally {\n    await sequelize.close();\n  }\n}\n\ncheckColumns();"
+        }
+    ]
+}

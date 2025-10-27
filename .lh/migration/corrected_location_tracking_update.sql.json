@@ -1,0 +1,18 @@
+{
+    "sourceFile": "migration/corrected_location_tracking_update.sql",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759579283313,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759579283313,
+            "name": "Commit-0",
+            "content": "-- ================================================\n-- CORRECTED LOCATION TRACKING SCHEMA UPDATE\n-- This script properly updates all location tracking tables to:\n-- 1. Make user_id optional (allow NULL values)\n-- 2. Add device_id column where missing\n-- 3. Make device_id compulsory (NOT NULL)\n-- ================================================\n\n-- 1. Update locations table\n-- Add device_id column (this will fail if it already exists, which is fine)\nALTER TABLE locations ADD device_id VARCHAR(255);\n\n-- Update any NULL device_id values to a default value\nUPDATE locations SET device_id = 'unknown_device' WHERE device_id IS NULL OR device_id = '';\n\n-- Make user_id optional\nALTER TABLE locations ALTER user_id DROP NOT NULL;\n\n-- Make device_id compulsory\nALTER TABLE locations ALTER device_id SET NOT NULL;\n\n-- 2. Update location_events table\n-- Add device_id column (this will fail if it already exists, which is fine)\nALTER TABLE location_events ADD device_id VARCHAR(255);\n\n-- Update any NULL device_id values to a default value\nUPDATE location_events SET device_id = 'unknown_device' WHERE device_id IS NULL OR device_id = '';\n\n-- Make user_id optional\nALTER TABLE location_events ALTER user_id DROP NOT NULL;\n\n-- Make device_id compulsory\nALTER TABLE location_events ALTER device_id SET NOT NULL;\n\n-- 3. Update stop_events table\n-- Add device_id column (this will fail if it already exists, which is fine)\nALTER TABLE stop_events ADD device_id VARCHAR(255);\n\n-- Update any NULL device_id values to a default value\nUPDATE stop_events SET device_id = 'unknown_device' WHERE device_id IS NULL OR device_id = '';\n\n-- Make user_id optional\nALTER TABLE stop_events ALTER user_id DROP NOT NULL;\n\n-- Make device_id compulsory\nALTER TABLE stop_events ALTER device_id SET NOT NULL;\n\n-- ================================================\n-- VERIFICATION QUERIES\n-- Run these to verify the changes\n-- ================================================\n\n-- Check that all tables have the required columns with correct nullability\nSELECT table_name, column_name, is_nullable \nFROM information_schema.columns \nWHERE table_name IN ('locations', 'location_events', 'stop_events') \nAND column_name IN ('user_id', 'device_id')\nORDER BY table_name, column_name;"
+        }
+    ]
+}

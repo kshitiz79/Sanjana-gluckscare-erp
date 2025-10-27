@@ -1,0 +1,22 @@
+{
+    "sourceFile": "Sql-Backend/src/user/userRoutes.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1759257121477,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759488228075,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -15,9 +15,11 @@\n   deleteUserWithOptions,\n   forceDeleteUser,\n   getMyHeadOffices,\n   registerAdmin,\n-  registerUser\n+  registerUser,\n+  getUsersByState,\n+  getMyState\n } = require('./userController');\n \n // Import simple MongoDB-style delete function\n const { deleteUserSimple } = require('./simpleUserController');\n@@ -32,14 +34,20 @@\n \n // GET current user's assigned head offices (must be defined before :id route)\n router.get('/my-head-offices', authMiddleware, getMyHeadOffices);\n \n+// GET current State Head user's assigned state\n+router.get('/my-state', authMiddleware, getMyState);\n+\n // GET users for shift assignment (no auth required for internal API calls)\n router.get('/for-shift-assignment', getAllUsers);\n \n // GET all users\n router.get('/', authMiddleware, getAllUsers);\n \n+// GET users by state\n+router.get('/state/:stateId', authMiddleware, getUsersByState);\n+\n // GET users by role\n router.get('/role/:role', authMiddleware, getUsersByRole);\n \n // GET user by ID\n"
+                }
+            ],
+            "date": 1759257121477,
+            "name": "Commit-0",
+            "content": "// src/user/userRoutes.js\n\nconst express = require('express');\nconst router = express.Router();\nconst {\n  getAllUsers,\n  getUsersByRole,\n  getUserById,\n  createUser,\n  updateUser,\n  updateUserPassword,\n  checkUserDependencies,\n  getUserConstraints,\n  softDeleteUser,\n  deleteUserWithOptions,\n  forceDeleteUser,\n  getMyHeadOffices,\n  registerAdmin,\n  registerUser\n} = require('./userController');\n\n// Import simple MongoDB-style delete function\nconst { deleteUserSimple } = require('./simpleUserController');\n\nconst { authMiddleware } = require('../middleware/authMiddleware');\n\n// REGISTER ADMIN (no auth required - for initial setup)\nrouter.post('/register-admin', registerAdmin);\n\n// REGISTER USER (no auth required - for creating regular users)\nrouter.post('/register-user', registerUser);\n\n// GET current user's assigned head offices (must be defined before :id route)\nrouter.get('/my-head-offices', authMiddleware, getMyHeadOffices);\n\n// GET users for shift assignment (no auth required for internal API calls)\nrouter.get('/for-shift-assignment', getAllUsers);\n\n// GET all users\nrouter.get('/', authMiddleware, getAllUsers);\n\n// GET users by role\nrouter.get('/role/:role', authMiddleware, getUsersByRole);\n\n// GET user by ID\nrouter.get('/:id', authMiddleware, getUserById);\n\n// CREATE a new user\nrouter.post('/', authMiddleware, createUser);\n\n// UPDATE a user\nrouter.put('/:id', authMiddleware, updateUser);\n\n// UPDATE user password\nrouter.put('/:id/password', authMiddleware, updateUserPassword);\n\n// CHECK user dependencies before deletion\nrouter.get('/:id/dependencies', authMiddleware, checkUserDependencies);\n\n// GET foreign key constraints for users table\nrouter.get('/constraints/info', authMiddleware, getUserConstraints);\n\n// DELETE a user (MongoDB style - simple deletion without foreign key constraints)\nrouter.delete('/:id', authMiddleware, deleteUserSimple);\n\n// DELETE user with custom options\nrouter.delete('/:id/with-options', authMiddleware, deleteUserWithOptions);\n\n// SOFT DELETE a user (recommended - just deactivates)\nrouter.put('/:id/deactivate', authMiddleware, softDeleteUser);\n\n// FORCE DELETE a user (use with extreme caution)\nrouter.delete('/:id/force', authMiddleware, forceDeleteUser);\n\nmodule.exports = router;"
+        }
+    ]
+}

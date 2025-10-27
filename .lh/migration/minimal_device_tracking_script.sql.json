@@ -1,0 +1,22 @@
+{
+    "sourceFile": "migration/minimal_device_tracking_script.sql",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1759579627236,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759718857573,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -6,17 +6,4 @@\n ALTER TABLE location_events ADD COLUMN device_id VARCHAR(255);\n ALTER TABLE stop_events ADD COLUMN device_id VARCHAR(255);\n \n -- Section 2: Update existing NULL/empty device_id values\n-UPDATE locations SET device_id = 'unknown_device' WHERE device_id IS NULL OR device_id = '';\n-UPDATE location_events SET device_id = 'unknown_device' WHERE device_id IS NULL OR device_id = '';\n-UPDATE stop_events SET device_id = 'unknown_device' WHERE device_id IS NULL OR device_id = '';\n-\n--- Section 3: Make user_id optional\n-ALTER TABLE locations ALTER COLUMN user_id DROP NOT NULL;\n-ALTER TABLE location_events ALTER COLUMN user_id DROP NOT NULL;\n-ALTER TABLE stop_events ALTER COLUMN user_id DROP NOT NULL;\n-\n--- Section 4: Make device_id compulsory\n-ALTER TABLE locations ALTER COLUMN device_id SET NOT NULL;\n-ALTER TABLE location_events ALTER COLUMN device_id SET NOT NULL;\n-ALTER TABLE stop_events ALTER COLUMN device_id SET NOT NULL;\n\\ No newline at end of file\n"
+                }
+            ],
+            "date": 1759579627236,
+            "name": "Commit-0",
+            "content": "-- Minimal Device Tracking Update Script\n-- Run each section in order\n\n-- Section 1: Add device_id columns (run these first)\nALTER TABLE locations ADD COLUMN device_id VARCHAR(255);\nALTER TABLE location_events ADD COLUMN device_id VARCHAR(255);\nALTER TABLE stop_events ADD COLUMN device_id VARCHAR(255);\n\n-- Section 2: Update existing NULL/empty device_id values\nUPDATE locations SET device_id = 'unknown_device' WHERE device_id IS NULL OR device_id = '';\nUPDATE location_events SET device_id = 'unknown_device' WHERE device_id IS NULL OR device_id = '';\nUPDATE stop_events SET device_id = 'unknown_device' WHERE device_id IS NULL OR device_id = '';\n\n-- Section 3: Make user_id optional\nALTER TABLE locations ALTER COLUMN user_id DROP NOT NULL;\nALTER TABLE location_events ALTER COLUMN user_id DROP NOT NULL;\nALTER TABLE stop_events ALTER COLUMN user_id DROP NOT NULL;\n\n-- Section 4: Make device_id compulsory\nALTER TABLE locations ALTER COLUMN device_id SET NOT NULL;\nALTER TABLE location_events ALTER COLUMN device_id SET NOT NULL;\nALTER TABLE stop_events ALTER COLUMN device_id SET NOT NULL;"
+        }
+    ]
+}

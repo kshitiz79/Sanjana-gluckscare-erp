@@ -1,0 +1,18 @@
+{
+    "sourceFile": "migration/add_missing_location_columns.psql",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759743514227,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759743514227,
+            "name": "Commit-0",
+            "content": "-- Migration script to add missing columns to locations table (PostgreSQL version)\n-- This script adds battery_level and network_type columns that are defined in the Sequelize model\n-- but missing from the actual database table\n\n-- Add battery_level column if it doesn't exist\nDO $$ \nBEGIN\n    IF NOT EXISTS (\n        SELECT 1 FROM information_schema.columns \n        WHERE table_name = 'locations' AND column_name = 'battery_level'\n    ) THEN\n        ALTER TABLE locations ADD COLUMN battery_level INTEGER;\n    END IF;\nEND $$;\n\n-- Add network_type column if it doesn't exist\nDO $$ \nBEGIN\n    IF NOT EXISTS (\n        SELECT 1 FROM information_schema.columns \n        WHERE table_name = 'locations' AND column_name = 'network_type'\n    ) THEN\n        ALTER TABLE locations ADD COLUMN network_type VARCHAR(20) DEFAULT 'unknown';\n    END IF;\nEND $$;\n\n-- Add indexes for better query performance\nDO $$ \nBEGIN\n    IF NOT EXISTS (\n        SELECT 1 FROM pg_indexes \n        WHERE tablename = 'locations' AND indexname = 'idx_locations_battery_level'\n    ) THEN\n        CREATE INDEX idx_locations_battery_level ON locations(battery_level);\n    END IF;\nEND $$;\n\nDO $$ \nBEGIN\n    IF NOT EXISTS (\n        SELECT 1 FROM pg_indexes \n        WHERE tablename = 'locations' AND indexname = 'idx_locations_network_type'\n    ) THEN\n        CREATE INDEX idx_locations_network_type ON locations(network_type);\n    END IF;\nEND $$;\n\n-- Verify the changes\nSELECT column_name, data_type, is_nullable \nFROM information_schema.columns \nWHERE table_name = 'locations' \nAND column_name IN ('battery_level', 'network_type')\nORDER BY ordinal_position;"
+        }
+    ]
+}

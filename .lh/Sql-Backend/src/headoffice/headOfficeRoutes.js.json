@@ -1,0 +1,18 @@
+{
+    "sourceFile": "Sql-Backend/src/headoffice/headOfficeRoutes.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759136254641,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759136254641,
+            "name": "Commit-0",
+            "content": "// src/headoffice/headOfficeRoutes.js\n\nconst express = require('express');\nconst router = express.Router();\nconst {\n  getAllHeadOffices,\n  getHeadOfficeById,\n  getHeadOfficesByStateForStateHead,\n  createHeadOffice,\n  updateHeadOffice,\n  deleteHeadOffice\n} = require('./headOfficeController');\n\n// GET all head offices\nrouter.get('/', getAllHeadOffices);\n\n// GET head offices by state for State Head users\nrouter.get('/by-state', getHeadOfficesByStateForStateHead);\n\n// GET head office by ID\nrouter.get('/:id', getHeadOfficeById);\n\n// CREATE a new head office\nrouter.post('/', createHeadOffice);\n\n// UPDATE a head office\nrouter.put('/:id', updateHeadOffice);\n\n// DELETE a head office\nrouter.delete('/:id', deleteHeadOffice);\n\nmodule.exports = router;"
+        }
+    ]
+}

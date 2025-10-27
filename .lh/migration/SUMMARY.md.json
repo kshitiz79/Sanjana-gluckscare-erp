@@ -1,0 +1,18 @@
+{
+    "sourceFile": "migration/SUMMARY.md",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759578186762,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759578186762,
+            "name": "Commit-0",
+            "content": "# Location Tracking Model Updates Summary\n\n## Changes Made\n\n1. Updated all location tracking models to make `user_id` optional and `device_id` compulsory:\n   - `Location` model (`src/location/Location.js`)\n   - `LocationEvent` model (`src/locationEvent/LocationEvent.js`)\n   - `StopEvents` model (`src/stopEvents/StopEvents.js`)\n\n2. Created migration scripts for both SQL Server syntax (for IDE compatibility) and PostgreSQL syntax (for actual database execution):\n   - SQL Server versions (`.sql` files)\n   - PostgreSQL versions (`.psql` files)\n\n## Files Created\n\n### Model Files Updated:\n- `src/location/Location.js` - Added `allowNull: true` to user_id, `allowNull: false` to device_id\n- `src/locationEvent/LocationEvent.js` - Added `allowNull: true` to user_id, `allowNull: false` to device_id\n- `src/stopEvents/StopEvents.js` - Added `allowNull: true` to user_id, `allowNull: false` to device_id and device_id field\n\n### Migration Scripts:\n1. `make_user_id_optional_locations.sql` - SQL Server syntax\n2. `make_device_id_compulsory_locations.sql` - SQL Server syntax\n3. `make_user_id_optional_location_events.sql` - SQL Server syntax\n4. `make_device_id_compulsory_location_events.sql` - SQL Server syntax\n5. `add_device_id_to_stop_events_and_make_user_optional.sql` - SQL Server syntax\n6. `postgres_make_user_id_optional_locations.psql` - PostgreSQL syntax\n7. `postgres_make_device_id_compulsory_locations.psql` - PostgreSQL syntax\n8. `postgres_make_user_id_optional_location_events.psql` - PostgreSQL syntax\n9. `postgres_make_device_id_compulsory_location_events.psql` - PostgreSQL syntax\n10. `postgres_add_device_id_to_stop_events.psql` - PostgreSQL syntax\n\n### Documentation:\n- `README.md` - Explanation of syntax differences\n- `SUMMARY.md` - This file\n\n## How to Apply These Changes\n\n1. Run the appropriate PostgreSQL migration scripts on your database:\n   ```bash\n   psql -U your_username -d your_database -f postgres_make_user_id_optional_locations.psql\n   psql -U your_username -d your_database -f postgres_make_device_id_compulsory_locations.psql\n   # ... and so on for all PostgreSQL scripts\n   ```\n\n2. The model changes are already applied in the source code files.\n\n## Purpose of These Changes\n\nThese changes enable the location tracking service to work even when the app is closed by:\n- Making `user_id` optional so that location data can be recorded even when a user is not logged in\n- Making `device_id` compulsory so that each device can be uniquely identified for tracking purposes\n- Ensuring data consistency across all location-related tables\n\nThis allows for background location tracking without requiring an active user session."
+        }
+    ]
+}

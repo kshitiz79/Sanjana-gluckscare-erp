@@ -1,0 +1,18 @@
+{
+    "sourceFile": "migration/version_alter.sql",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759477593303,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759477593303,
+            "name": "Commit-0",
+            "content": "-- =====================================================\n-- GLUCKSCARE ERP - VERSION TABLE ALTERATIONS\n-- Database migration script to update versions table\n-- =====================================================\n\n-- =====================================================\n-- UPDATE VERSIONS TABLE\n-- Ensure all required columns exist\n-- =====================================================\n\n-- Add missing columns to versions table (if any)\n-- Note: Run these statements one at a time if your database requires it\n\nALTER TABLE versions \nADD play_store_version VARCHAR(20) NOT NULL DEFAULT '1.0.0';\n\nALTER TABLE versions \nADD release_notes TEXT;\n\nALTER TABLE versions \nADD minimum_required_version VARCHAR(20);\n\nALTER TABLE versions \nADD force_update INT DEFAULT 0;\n\n-- Update existing records to have the default play_store_version if needed\nUPDATE versions \nSET play_store_version = '1.0.0' \nWHERE play_store_version = '' OR play_store_version IS NULL;\n\n-- =====================================================\n-- INDEXES FOR VERSIONS TABLE\n-- Add indexes for better query performance\n-- =====================================================\n\n-- Create indexes\nCREATE INDEX idx_versions_user_id ON versions(user_id);\nCREATE INDEX idx_versions_current_version ON versions(current_version);\nCREATE INDEX idx_versions_play_store_version ON versions(play_store_version);\nCREATE INDEX idx_versions_update_required ON versions(update_required);\nCREATE INDEX idx_versions_version_check_date ON versions(version_check_date DESC);"
+        }
+    ]
+}

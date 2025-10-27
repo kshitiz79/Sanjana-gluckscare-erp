@@ -1,0 +1,18 @@
+{
+    "sourceFile": "Fontend/README.md",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759724690216,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759724690216,
+            "name": "Commit-0",
+            "content": "# Live GPS Tracking Component\n\n## Overview\nThis is a refactored Live GPS Tracking component for React applications that provides real-time location tracking, route visualization, and playback controls.\n\n## Required Environment Variables\n\nAdd these to your `.env` file:\n\n```env\nVITE_GOOGLE_MAPS_KEY=your_google_maps_api_key\nVITE_GOOGLE_ROADS_KEY=your_google_roads_api_key\n```\n\n## Installation\n\n```bash\nnpm install @react-google-maps/api socket.io-client react-toastify\n```\n\n## Running the Development Server\n\n```bash\nnpm run dev\n```\n\n## Running Tests\n\n```bash\nnpm test\n```\n\n## Features\n\n- Real-time location tracking via WebSocket\n- Interactive map using Google Maps API\n- Route snapping to roads using Google Roads API\n- Playback controls for route visualization\n- Auto-refresh toggle\n- Export functionality\n- Responsive design\n- Error handling and user feedback\n\n## Google Roads API Notes\n\n- The Google Roads API has a quota of 10,000 requests per day\n- Route snapping is automatically chunked into batches of 100 points to comply with API limits\n- Fallback smoothing is used when Roads API is unavailable or quota is exceeded\n\n## File Structure\n\n```\nsrc/\n├── pages/AdminDashboard/LiveGPSTracking.jsx  # Main component\n├── services/\n│   ├── api.js                                # API service wrapper\n│   └── roads.js                              # Route snapping and smoothing\n└── __tests__/\n    └── roads.test.js                         # Unit tests for roads service\n```\n\n## Dependencies\n\n- `@react-google-maps/api` - For Google Maps integration\n- `socket.io-client` - For real-time WebSocket communication\n- `react-toastify` - For user notifications\n- `react-icons` - For UI icons\n\n## Security\n\n- API keys are stored in environment variables\n- Authentication tokens are retrieved from localStorage\n- Error messages are user-friendly while detailed logs are only shown in development"
+        }
+    ]
+}

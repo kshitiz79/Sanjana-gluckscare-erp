@@ -1,0 +1,18 @@
+{
+    "sourceFile": "migration/location_events_table.sql",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759560916907,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759560916907,
+            "name": "Commit-0",
+            "content": "-- Create location_events table\nCREATE TABLE location_events (\n    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),\n    user_id UUID NOT NULL,\n    event_type VARCHAR(255) NOT NULL,\n    latitude DECIMAL(10, 8),\n    longitude DECIMAL(11, 8),\n    timestamp TIMESTAMP NOT NULL,\n    metadata JSONB,\n    created_at TIMESTAMP NOT NULL,\n    updated_at TIMESTAMP NOT NULL\n);\n\n-- Add foreign key constraint\nALTER TABLE location_events\nADD CONSTRAINT fk_location_events_user_id\nFOREIGN KEY (user_id) REFERENCES users(id);\n\n-- Create indexes for better query performance\nCREATE INDEX location_events_user_timestamp_idx ON location_events (user_id, timestamp);\nCREATE INDEX location_events_event_type_idx ON location_events (event_type);"
+        }
+    ]
+}
